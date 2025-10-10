@@ -356,27 +356,28 @@ def etapa_analise_finais(df_final, coluna_id, coluna_texto, arquivo_output):
 # =============================================================================
 
 def main():
-    """Função principal que orquestra a execução do script."""
+    """Função principal que orquestra a execução do script com configurações fixas."""
     
-    parser = argparse.ArgumentParser(description="Analisa um arquivo CSV em busca de termos de sustentabilidade.")
-    parser.add_argument("input_file", type=str, help="Caminho para o arquivo CSV de entrada (ex: input/amostra.csv).")
-    parser.add_argument("output_prefix", type=str, help="Prefixo para os arquivos de saída (ex: 'amostra' ou 'chinelo').")
-    parser.add_argument("--col_id", type=str, default="Código UT", help="Nome da coluna de ID no arquivo de entrada.")
-    parser.add_argument("--col_texto", type=str, default="Título-Resumo", help="Nome da coluna de texto no arquivo de entrada.")
-    
-    args = parser.parse_args()
+    # --- CONFIGURAÇÕES FIXAS ---
+    # Altere estas variáveis para processar arquivos diferentes
+    arquivo_de_entrada_relativo = "input/dataset_chinelo.csv"
+    prefixo_de_saida = "chinelo"
+    nome_coluna_id = "Código UT"
+    nome_coluna_texto = "Título---Resumo"
+    # ---------------------------
 
+    # --- Construção de Caminhos Dinâmicos ---
     caminho_do_script = os.path.dirname(os.path.abspath(__file__))
-    diretorio_raiz = os.path.dirname(caminho_do_script)
+    diretorio_raiz = os.path.dirname(os.path.dirname(caminho_do_script))
 
-    caminho_input_completo = os.path.join(diretorio_raiz, args.input_file)
-    diretorio_output = os.path.join(diretorio_raiz, 'output')
+    caminho_input_completo = os.path.join(diretorio_raiz, arquivo_de_entrada_relativo)
+    diretorio_output = os.path.join(diretorio_raiz, 'output', 'sustentabilidade') # Salva na subpasta
     
-    arquivo_output_resultados = os.path.join(diretorio_output, f"{args.output_prefix}_resultados_analise_ia.csv")
-    arquivo_output_sem_termos = os.path.join(diretorio_output, f"{args.output_prefix}_documentos_sem_termos_ia.csv")
+    arquivo_output_resultados = os.path.join(diretorio_output, f"{prefixo_de_saida}_resultados_analise_ia.csv")
+    arquivo_output_sem_termos = os.path.join(diretorio_output, f"{prefixo_de_saida}_documentos_sem_termos_ia.csv")
 
-    coluna_id_padronizada = normalizar_texto(args.col_id)
-    coluna_texto_padronizada = normalizar_texto(args.col_texto)
+    coluna_id_padronizada = normalizar_texto(nome_coluna_id)
+    coluna_texto_padronizada = normalizar_texto(nome_coluna_texto)
 
     print(f"Iniciando análise para o arquivo: {caminho_input_completo}")
     print(f"Usando coluna de ID: '{coluna_id_padronizada}' e coluna de texto: '{coluna_texto_padronizada}'")

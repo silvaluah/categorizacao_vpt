@@ -1,23 +1,22 @@
-# Análise de Sustentabilidade em Documentos de Patentes de Calçados
+# Análise de Sustentabilidade e Materiais em Patentes de Calçados
 
 ##  Visão Geral
 
-Este projeto é uma ferramenta de automação para a análise de conteúdo de documentos, especificamente focada em identificar e quantificar conceitos de sustentabilidade em resumos de patentes do setor de calçados.
+Este projeto é uma ferramenta de automação para a análise de conteúdo de documentos, focado em duas frentes principais:
+1.  **Análise de Sustentabilidade:** Identificar e quantificar conceitos de sustentabilidade em resumos de patentes do setor de calçados, atribuindo um "Score de Sustentabilidade" ponderado a cada documento.
+2.  **Análise de Materiais:** Mapear e listar os materiais de fabricação específicos mencionados nos mesmos documentos.
 
-Utilizando um dicionário customizado (taxonomia) de termos de sustentabilidade, o script principal processa arquivos CSV, busca por variações de termos, classifica os documentos com base nos conceitos encontrados e atribui um "Score de Sustentabilidade" ponderado. Scripts adicionais permitem o pós-processamento dos dados para formatos de matriz, facilitando análises bibliométricas em softwares como VantagePoint ou outras ferramentas de visualização de dados.
+O projeto utiliza dicionários Python customizáveis (taxonomias) para cada tipo de análise, permitindo uma busca flexível por termos e suas variações. Scripts de pós-processamento também estão incluídos para transformar os resultados em formatos de matriz, facilitando análises bibliométricas e visualizações de dados.
 
 ### Principais Funcionalidades
 
--   **Processamento de CSV:** Lê arquivos de entrada com identificadores de documentos e textos.
--   **Busca Flexível de Termos:** Utiliza expressões regulares para encontrar variações de termos, sinônimos e truncagens (ex: `recycl*`).
--   **Taxonomia Customizável:** A classificação é baseada em um dicionário Python de fácil edição, permitindo a inclusão de novos termos e conceitos.
--   **Score Ponderado:** Atribui um "Score de Sustentabilidade" a cada documento com base no peso dos conceitos encontrados, permitindo uma análise quantitativa da relevância.
--   **Execução via Linha de Comando:** O script é parametrizável, permitindo analisar diferentes arquivos e colunas sem alterar o código.
--   **Geração de Múltiplos Outputs:** Cria um relatório detalhado dos termos encontrados, uma lista de documentos não classificados (para melhoria contínua) e uma matriz binária para análises posteriores.
+-   **Análise Dupla:** Processos paralelos e independentes para conceitos de sustentabilidade e para materiais.
+-   **Taxonomia Customizável:** A lógica de classificação reside em dicionários Python de fácil edição.
+-   **Scoring Ponderado:** O script de sustentabilidade atribui um score que reflete a relevância dos conceitos encontrados.
+-   **Execução Simplificada:** Os scripts principais são configurados internamente para facilitar a execução, sem a necessidade de argumentos de linha de comando.
+-   **Geração de Múltiplos Outputs:** Cria relatórios detalhados, listas de documentos não classificados e matrizes binárias para análises aprofundadas.
 
 ## Estrutura do Projeto
-
-O projeto está organizado da seguinte forma:
 
 ```
 /
@@ -28,27 +27,31 @@ O projeto está organizado da seguinte forma:
 │   ├── analise_exploratoria_termos.ipynb
 │   └── analise_termos.ipynb
 ├── output/
-│   ├── (arquivos de resultado são gerados aqui)
+│   ├── materiais/
+│   ├── matrizes/
+│   ├── sustentabilidade/
+│   └── tesauros/
 ├── scripts/
-│   ├── analise_sustentabilidade.py
-│   └── criar_matriz.py
+│   ├── materiais/
+│   │   ├── analise_materiais.py
+│   │   ├── criar_grupos_materiais.py
+│   │   └── criar_matriz_materiais.py
+│   └── sustentabilidade/
+│       ├── analise_sustentabilidade.py
+│       ├── criar_grupos_vpt.py
+│       ├── criar_matriz.py
+│       └── gerar_tesauro.py
 ├── .venv/
 ├── README.md
 └── requirements.txt
 ```
 
--   **`/input`**: Contém os arquivos de dados brutos em formato `.csv`.
--   **`/notebooks`**: Jupyter Notebooks utilizados para desenvolvimento, testes e análises exploratórias.
--   **`/output`**: Diretório onde todos os arquivos de resultado gerados pelos scripts são salvos.
--   **`/scripts`**: Contém os scripts Python principais para automação.
-    -   `analise_sustentabilidade.py`: O script principal que realiza a análise e o scoring.
-    -   `criar_matriz.py`: Um script de pós-processamento para converter os resultados em uma matriz binária.
--   **`requirements.txt`**: Lista de todas as dependências Python necessárias para o projeto.
--   **`README.md`**: Este arquivo.
+-   **`/input`**: Contém os arquivos de dados brutos.
+-   **`/notebooks`**: Jupyter Notebooks para desenvolvimento e exploração.
+-   **`/output`**: Diretório principal para todos os arquivos de resultado, organizados em subpastas.
+-   **`/scripts`**: Contém os scripts Python de automação, divididos por tema.
 
 ## Instalação e Configuração
-
-Para rodar este projeto, siga os passos abaixo.
 
 **1. Clone o Repositório**
 
@@ -57,116 +60,139 @@ git clone <url-do-seu-repositorio>
 cd <nome-do-repositorio>
 ```
 
-**2. Crie e Ative um Ambiente Virtual (Recomendado)**
-
-Isso isola as dependências do projeto.
+**2. Crie e Ative um Ambiente Virtual**
 
 ```bash
-# Criar o ambiente virtual
+# Criar o ambiente
 python -m venv .venv
 
 # Ativar no Linux/macOS
 source .venv/bin/activate
-
-# Ativar no Windows (PowerShell)
-# .\.venv\Scripts\Activate.ps1
 ```
 
 **3. Instale as Dependências**
-
-Com o ambiente virtual ativado, instale as bibliotecas necessárias.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Adicione seus Dados**
-
-Certifique-se de que seus arquivos `.csv` de entrada estão localizados na pasta `/input`.
-
 ## Como Usar os Scripts
 
 Todos os comandos devem ser executados a partir do **diretório raiz do projeto**, com o ambiente virtual ativado.
 
-### 1. Análise Principal (`analise_sustentabilidade.py`)
+### 1. Análise Principal
 
-Este script lê um arquivo de entrada, classifica os documentos e gera os arquivos de resultado.
+Os scripts principais são configurados para rodar sem argumentos. Para analisar um arquivo diferente, **edite a seção `--- CONFIGURAÇÕES FIXAS ---` dentro do próprio arquivo `.py`**.
 
-**Sintaxe do Comando:**
+-   **Para Análise de Sustentabilidade:**
+    1.  Edite as configurações no topo da função `main()` em `scripts/sustentabilidade/analise_sustentabilidade.py`.
+    2.  Execute o comando:
+        ```bash
+        python scripts/sustentabilidade/analise_sustentabilidade.py
+        ```
+    *Isso gerará os arquivos de resultado na pasta `output/sustentabilidade/`.*
 
-```bash
-python scripts/analise_sustentabilidade.py <arquivo_de_entrada> <prefixo_de_saida> [--col_id "Nome da Coluna ID"] [--col_texto "Nome da Coluna Texto"]
-```
+-   **Para Análise de Materiais:**
+    1.  Edite as configurações no topo da função `main()` em `scripts/materiais/analise_materiais.py`.
+    2.  Execute o comando:
+        ```bash
+        python scripts/materiais/analise_materiais.py
+        ```
+    *Isso gerará os arquivos de resultado na pasta `output/materiais/`.*
 
-**Exemplos de Uso:**
+### 2. Pós-processamento (Geração de Matrizes e Grupos)
 
--   **Para analisar o arquivo `amostra_sustentabilidade.csv`:**
+Estes scripts também foram simplificados para usar configurações fixas. Edite a variável `PREFIXO` dentro de cada script para apontar para o conjunto de dados desejado (ex: "chinelo" ou "amostra").
 
+-   **Para Criar a Matriz de Sustentabilidade:**
     ```bash
-    python scripts/analise_sustentabilidade.py input/amostra_sustentabilidade.csv amostra
-    ```    *Isso irá gerar `amostra_resultados_analise_ia.csv` e `amostra_documentos_sem_termos_ia.csv` na pasta `output`.*
-
--   **Para analisar o arquivo `dataset_chinelo.csv` (com colunas de nome diferente):**
-
-    ```bash
-    python scripts/analise_sustentabilidade.py input/dataset_chinelo.csv chinelo --col_id "Código UT" --col_texto "Título---Resumo"
+    python scripts/sustentabilidade/criar_matriz.py
     ```
-    *Isso irá gerar `chinelo_resultados_analise_ia.csv` e `chinelo_documentos_sem_termos_ia.csv`.*
+    *Gera o arquivo na pasta `output/matrizes/`.*
 
-### 2. Criação de Matriz (`criar_matriz.py`)
+-   **Para Criar a Matriz de Materiais:**
+    ```bash
+    python scripts/materiais/criar_matriz_materiais.py
+    ```
+    *Gera o arquivo na pasta `output/matrizes/`.*
 
-Este script de pós-processamento pega um arquivo de resultados já gerado e o converte em uma matriz binária (Código UT vs. Conceitos).
+-   **Para Criar Grupos de Sustentabilidade para VantagePoint:**
+    ```bash
+    python scripts/sustentabilidade/criar_grupos_vpt.py
+    ```
+    *Gera o arquivo na pasta `output/tesauros/`.*
 
-**Sintaxe do Comando:**
+## Metodologia: Taxonomias
 
-```bash
-python scripts/criar_matriz.py <arquivo_de_resultados_entrada> <arquivo_de_matriz_saida>
-```
-
-**Exemplo de Uso:**
-
-```bash
-python scripts/criar_matriz.py output/chinelo_resultados_analise_ia.csv output/matriz_chinelo.csv
-```
-*Isso lerá o arquivo de resultados do chinelo e criará a matriz `matriz_chinelo.csv` na pasta `output`.*
-
-## Metodologia: Taxonomia e Scoring
-
-O núcleo da análise é a taxonomia de sustentabilidade definida diretamente no script `analise_sustentabilidade.py`. Ela é organizada em categorias e cada conceito possui um peso que reflete seu impacto.
+O núcleo da análise reside nos dicionários Python definidos dentro de cada script principal.
 
 ### Dicionário de Termos de Sustentabilidade
 
-| Foco Principal | Categoria IA | Termos Consolidados | Variações para Busca | Peso | Descrição |
-| :--- | :--- | :--- | :--- | :--: | :--- |
-| **Materiais Ecológicos** |
-| Sustentabilidade | Materiais Ecológicos | natural material, natural plants | `natural material*` OR `natural plant*` | 3 | Refere-se a materiais de origem vegetal ou animal com menor processamento. |
-| Sustentabilidade | Materiais Ecológicos | bamboo, wood, paper, coffee, cork, straw | `bamboo` OR `wood` OR `paper` OR `coffee` OR `cork` OR `straw` | 3 | Materiais específicos de origem natural, renovável e/ou reciclada. |
-| Sustentabilidade | Materiais Ecológicos | natural rubber | `natural rubber` | 4 | Borracha extraída de fontes vegetais, alternativa à borracha sintética. |
-| Sustentabilidade | Materiais Ecológicos | degradable, biodegradable, decomposable | `biodegrad*` OR `degrad*` OR `descompos*` | 5 | Materiais que se decompõem por ação de microrganismos ou processos naturais. |
-| Sustentabilidade | Materiais Ecológicos | plant-based, bio-based, bio-derived | `plant-based` OR `plantbased` OR `bio-based` OR `biobased` OR `bio-deriv*` | 5 | Indica que o material tem origem em plantas ou outras fontes biológicas renováveis. |
-| Sustentabilidade | Materiais Ecológicos | compostable | `compost*` | 5 | Materiais que se decompõem em condições de compostagem, transformando-se em adubo. |
-| **Ciclo de Vida e Gestão de Resíduos** |
-| Sustentabilidade | Ciclo de Vida e Gestão de Resíduos | recycle, recycled, recycling, recyclable, recyclability | `recycl*` | 5 | Processo de conversão de resíduos em novos materiais ou produtos. |
-| Sustentabilidade | Ciclo de Vida e Gestão de Resíduos | reuse, reused, reusable, repeated use | `reuse*` OR `reusable` OR `repeated use` OR `used repeatedly` OR `used for many times` | 5 | Capacidade de um produto ser utilizado novamente para a mesma ou outra função. |
-| Sustentabilidade | Ciclo de Vida e Gestão de Resíduos | disposable | `disposable` | 1 | Refere-se a produtos de uso único, um aspecto chave na gestão de resíduos. |
-| Sustentabilidade | Ciclo de Vida e Gestão de Resíduos | waste, scrap, landfill | `waste*` OR `residual` OR `scrap*` OR `landfill*` | 1 | Termos relacionados a resíduos, sobras de produção e aterros sanitários. |
-| **Energia e Emissões** |
-| Sustentabilidade | Energia e Emissões | energy-saving, renewable energy, sustainable energy, solar energy | `energy-saving` OR `energy saving` OR `saves energy` OR `renewable energy` OR `sustainable energy` OR `solar energy` | 4 | Termos relacionados ao uso de energia limpa, renovável ou à eficiência energética. |
-| Sustentabilidade | Energia e Emissões | low-carbon, carbon footprint | `low-carbon` OR `low carbon` OR `carbon footprint` | 4 | Termos relacionados à emissão de carbono e seu impacto. |
-| **Eficiência de Recursos** |
-| Sustentabilidade | Eficiência de Recursos | economical, cost-effective, cost reduction, inexpensive | `economical` OR `cost-effective` OR `cost effective` OR `cost reduction` OR `low cost` OR `inexpensive` | 2 | Refere-se à eficiência no uso de recursos, resultando em menor custo e desperdício. |
-| **Impacto Ambiental, Saúde e Poluição** |
-| Sustentabilidade | Impacto Ambiental e Poluição | sustainability, sustainable | `sustainab*` | 5 | O próprio conceito de sustentabilidade. |
-| Sustentabilidade | Impacto Ambiental e Poluição | eco friendly, environmentally friendly, environment-protective, ecological material | `eco friendly` OR `eco-friendly` OR `environmentally friendly` OR `environment-friendly` OR `environment protective` OR `ecological material*` | 4 | Expressões que indicam um baixo impacto ou benefício para o meio ambiente. |
-| Sustentabilidade | Impacto Ambiental e Poluição | pollution, non-pollutant, reduces emissions, environmental impact | `pollutan*` OR `pollution*` OR `emission*` OR `environmental impact` | 3 | Termos relacionados à poluição, emissões e o impacto ambiental geral. |
-| Sustentabilidade | Impacto Ambiental e Poluição | non-toxic, toxicity, health, antibacterial, deodorization | `non-toxic` OR `nontoxic` OR `non-toluene` OR `toxicity` OR `health*` OR `anti-bacter*` OR `antibacterial` OR `deodor*` | 4 | Refere-se à ausência de toxicidade e a benefícios para a saúde. |
-| **Design e Durabilidade** |
-| Sustentabilidade | Design e Durabilidade | durable, durability, prolonged service life, long working life, sustain wear | `durab*` OR `prolong* life*` OR `service life*` OR `long working life` OR `lengthen* life` OR `sustain wear` | 4 | Refere-se à capacidade do produto de durar mais tempo. |
-| Sustentabilidade | Design e Durabilidade | changeable, interchangeable, detachable, modular, design for disassembly | `changeable*` OR `interchangeable*` OR `detachable*` OR `modular*` OR `design for disassembly` | 4 | Conceitos de design que permitem a troca de peças, reparo e desmontagem. |
-| Sustentabilidade | Design e Durabilidade | wear-resistant, wear-resisting, anti-wear | `wear-resistan*` OR `wear resistan*` OR `anti-wear` | 3 | Indica que o produto resiste ao desgaste físico do uso contínuo. |
-| Sustentabilidade | Design e Durabilidade | lightweight | `lightweight` | 2 | Pode indicar uso mais eficiente de materiais e menor consumo de energia no transporte. |
+| Categoria IA | Termos Consolidados | Peso |
+| :--- | :--- | :--: |
+| Materiais Ecológicos | natural material, natural plants | 3 |
+| Materiais Ecológicos | bamboo, wood, paper, coffee, cork, straw | 3 |
+| Materiais Ecológicos | natural rubber | 4 |
+| Materiais Ecológicos | degradable, biodegradable, decomposable | 5 |
+| Materiais Ecológicos | plant-based, bio-based, bio-derived | 5 |
+| Materiais Ecológicos | compostable | 5 |
+| Ciclo de Vida e Gestão de Resíduos | recycle, recycled, recycling, recyclable, recyclability | 5 |
+| Ciclo de Vida e Gestão de Resíduos | reuse, reused, reusable, repeated use | 5 |
+| Ciclo de Vida e Gestão de Resíduos | disposable | 1 |
+| Ciclo de Vida e Gestão de Resíduos | waste, scrap, landfill | 1 |
+| Energia e Emissões | energy-saving, renewable energy, sustainable energy, solar energy | 4 |
+| Energia e Emissões | low-carbon, carbon footprint | 4 |
+| Eficiência de Recursos | economical, cost-effective, cost reduction, inexpensive | 2 |
+| Impacto Ambiental e Poluição | sustainability, sustainable | 5 |
+| Impacto Ambiental e Poluição | eco friendly, environmentally friendly, environment-protective, ecological material | 4 |
+| Impacto Ambiental e Poluição | pollution, non-pollutant, reduces emissions, environmental impact | 3 |
+| Impacto Ambiental e Poluição | non-toxic, toxicity, health, antibacterial, deodorization | 4 |
+| Design e Durabilidade | durable, durability, prolonged service life, long working life, sustain wear | 4 |
+| Design e Durabilidade | changeable, interchangeable, detachable, modular, design for disassembly | 4 |
+| Design e Durabilidade | wear-resistant, wear-resisting, anti-wear | 3 |
+| Design e Durabilidade | lightweight | 2 |
+| Manutenção e Higiene | Deodorization, Higiene Ativa, Fácil Limpeza | 3 |
+| Qualidade e Segurança | Segurança, Proteção | 2 |
 
-### Sistema de Scoring
+### Dicionário de Materiais
 
-O **`Score_Sustentabilidade`** é calculado para cada documento somando os pesos (`peso_do_termo`) de cada **conceito único** encontrado. Se múltiplas variações de um mesmo conceito (ex: "recycle" e "recycled") são encontradas, o peso daquele conceito é contado apenas uma vez. Isso garante uma pontuação justa que reflete a diversidade de conceitos de sustentabilidade em um documento, e não a mera repetição de palavras.
-
+| Categoria | Termos Consolidados |
+| :--- | :--- |
+| Polímeros e Plásticos | Rubber (Borracha) |
+| Polímeros e Plásticos | Plastic (Plástico) |
+| Polímeros e Plásticos | Polymer / Polymeric / Elastomer |
+| Polímeros e Plásticos | EVA (Ethylene-vinyl acetate) |
+| Polímeros e Plásticos | PVC (Polyvinyl chloride) |
+| Polímeros e Plásticos | Polyurethane / TPU |
+| Polímeros e Plásticos | Resin (Resina) |
+| Polímeros e Plásticos | Latex / Neoprene / Silicone |
+| Polímeros e Plásticos | Nylon / Polyamide |
+| Polímeros e Plásticos | Polyester / Polyesters |
+| Polímeros e Plásticos | Acrylic / Polyacryl |
+| Polímeros e Plásticos | Polyolefin / POE |
+| Polímeros e Plásticos | Polylactic Acid (PLA) |
+| Polímeros e Plásticos | Thermoplastic / TPE |
+| Origem Natural - Vegetal | Bamboo |
+| Origem Natural - Vegetal | Charcoal (Carvão) |
+| Origem Natural - Vegetal | Wood |
+| Origem Natural - Vegetal | Cork |
+| Origem Natural - Vegetal | Straw |
+| Origem Natural - Vegetal | Cotton |
+| Origem Natural - Vegetal | Plant Fibers (Fibras Vegetais) |
+| Origem Natural - Vegetal | Paper / Cardboard (Papel / Papelão) |
+| Origem Natural - Vegetal | Grains / Seeds (Grãos / Sementes) |
+| Origem Natural - Vegetal | Loofah / Vegetable Sponge |
+| Origem Natural - Animal | Leather (Couro) |
+| Origem Natural - Animal | Wool (Lã) |
+| Origem Natural - Animal | Silk (Seda) |
+| Minerais e Cerâmicas | Ceramics / Graphene / Carbon / Tourmaline |
+| Minerais e Cerâmicas | Stones (Pedras) |
+| Metais | Magnet / Metal / Steel / Copper |
+| Aditivos e Ingredientes | Aditivos Naturais (Sabão) |
+| Componentes Gerais | Fiber / Fibre / Yarn / Strand |
+| Componentes Gerais | Foam / Sponge (Espuma) |
+| Componentes Gerais | Gel |
+| Componentes Gerais | Adhesive / Glue (Adesivo) |
+| Componentes Gerais | Textile / Fabric / Knit / Layer (Têxtil) |
+| Componentes Gerais | Spring (Mola) |
+| Componentes Gerais | Pigment / Dye / Ink (Pigmento / Tinta) |

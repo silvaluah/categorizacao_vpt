@@ -1,0 +1,122 @@
+# Tesauro de Sustentabilidade Gerado Automaticamente
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|disposable
+	disposable
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|recycle, recycled, recycling, recyclable, recyclability
+	recycl*
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|reuse, reused, reusable, repeated use
+	repeated use
+	reusable
+	reuse*
+	used for many times
+	used repeatedly
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|waste, scrap, landfill
+	landfill*
+	residual
+	scrap*
+	waste*
+
+Sustentabilidade|Design e Durabilidade|changeable, interchangeable, detachable, modular, design for disassembly
+	changeable*
+	design for disassembly
+	detachable*
+	interchangeable*
+	modular*
+
+Sustentabilidade|Design e Durabilidade|durable, durability, prolonged service life, long working life, sustain wear
+	durab*
+	lengthen* life
+	long working life
+	prolong* life*
+	service life*
+	sustain wear
+
+Sustentabilidade|Design e Durabilidade|lightweight
+	lightweight
+
+Sustentabilidade|Design e Durabilidade|wear-resistant, wear-resisting, anti-wear
+	anti-wear
+	wear resistan*
+	wear-resistan*
+
+Sustentabilidade|Eficiência de Recursos|economical, cost-effective, cost reduction, inexpensive
+	cost effective
+	cost reduction
+	cost-effective
+	economical
+	inexpensive
+	low cost
+
+Sustentabilidade|Energia e Emissões|energy-saving, renewable energy, sustainable energy, solar energy
+	energy saving
+	energy-saving
+	renewable energy
+	saves energy
+	solar energy
+	sustainable energy
+
+Sustentabilidade|Energia e Emissões|low-carbon, carbon footprint
+	carbon footprint
+	low carbon
+	low-carbon
+
+Sustentabilidade|Impacto Ambiental e Poluição|eco friendly, environmentally friendly, environment-protective, ecological material
+	eco friendly
+	eco-friendly
+	ecological material*
+	environment protective
+	environment-friendly
+	environmentally friendly
+
+Sustentabilidade|Impacto Ambiental e Poluição|non-toxic, toxicity, health, antibacterial, deodorization
+	anti-bacter*
+	antibacterial
+	deodor*
+	health*
+	non-toluene
+	non-toxic
+	nontoxic
+	toxicity
+
+Sustentabilidade|Impacto Ambiental e Poluição|pollution, non-pollutant, reduces emissions, environmental impact
+	emission*
+	environmental impact
+	pollutan*
+	pollution*
+
+Sustentabilidade|Impacto Ambiental e Poluição|sustainability, sustainable
+	sustainab*
+
+Sustentabilidade|Materiais Ecológicos|bamboo, wood, paper, coffee, cork, straw
+	bamboo
+	coffee
+	cork
+	paper
+	straw
+	wood
+
+Sustentabilidade|Materiais Ecológicos|compostable
+	compost*
+
+Sustentabilidade|Materiais Ecológicos|degradable, biodegradable, decomposable
+	biodegrad*
+	degrad*
+	descompos*
+
+Sustentabilidade|Materiais Ecológicos|natural material, natural plants
+	natural material*
+	natural plant*
+
+Sustentabilidade|Materiais Ecológicos|natural rubber
+	natural rubber
+
+Sustentabilidade|Materiais Ecológicos|plant-based, bio-based, bio-derived
+	bio-based
+	bio-deriv*
+	biobased
+	plant-based
+	plantbased
+

@@ -1,0 +1,122 @@
+# Lista de Equivalência de Sustentabilidade para VantagePoint
+
+Sustentabilidade|Materiais Ecológicos|bamboo, wood, paper, coffee, cork, straw
+0 1 ^bamboo$
+0 1 ^coffee$
+0 1 ^cork$
+0 1 ^paper$
+0 1 ^straw$
+0 1 ^wood$
+
+Sustentabilidade|Design e Durabilidade|changeable, interchangeable, detachable, modular, design for disassembly
+0 1 ^changeable$
+0 1 ^design for disassembly$
+0 1 ^detachable$
+0 1 ^interchangeable$
+0 1 ^modular$
+
+Sustentabilidade|Materiais Ecológicos|compostable
+0 1 ^compost$
+
+Sustentabilidade|Materiais Ecológicos|degradable, biodegradable, decomposable
+0 1 ^biodegrad$
+0 1 ^degrad$
+0 1 ^descompos$
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|disposable
+0 1 ^disposable$
+
+Sustentabilidade|Design e Durabilidade|durable, durability, prolonged service life, long working life, sustain wear
+0 1 ^durab$
+0 1 ^lengthen life$
+0 1 ^long working life$
+0 1 ^prolong life$
+0 1 ^service life$
+0 1 ^sustain wear$
+
+Sustentabilidade|Impacto Ambiental e Poluição|eco friendly, environmentally friendly, environment-protective, ecological material
+0 1 ^eco friendly$
+0 1 ^eco-friendly$
+0 1 ^ecological material$
+0 1 ^environment protective$
+0 1 ^environment-friendly$
+0 1 ^environmentally friendly$
+
+Sustentabilidade|Eficiência de Recursos|economical, cost-effective, cost reduction, inexpensive
+0 1 ^cost effective$
+0 1 ^cost reduction$
+0 1 ^cost-effective$
+0 1 ^economical$
+0 1 ^inexpensive$
+0 1 ^low cost$
+
+Sustentabilidade|Energia e Emissões|energy-saving, renewable energy, sustainable energy, solar energy
+0 1 ^energy saving$
+0 1 ^energy-saving$
+0 1 ^renewable energy$
+0 1 ^saves energy$
+0 1 ^solar energy$
+0 1 ^sustainable energy$
+
+Sustentabilidade|Design e Durabilidade|lightweight
+0 1 ^lightweight$
+
+Sustentabilidade|Energia e Emissões|low-carbon, carbon footprint
+0 1 ^carbon footprint$
+0 1 ^low carbon$
+0 1 ^low-carbon$
+
+Sustentabilidade|Materiais Ecológicos|natural material, natural plants
+0 1 ^natural material$
+0 1 ^natural plant$
+
+Sustentabilidade|Materiais Ecológicos|natural rubber
+0 1 ^natural rubber$
+
+Sustentabilidade|Impacto Ambiental e Poluição|non-toxic, toxicity, health, antibacterial, deodorization
+0 1 ^anti-bacter$
+0 1 ^antibacterial$
+0 1 ^deodor$
+0 1 ^health$
+0 1 ^non-toluene$
+0 1 ^non-toxic$
+0 1 ^nontoxic$
+0 1 ^toxicity$
+
+Sustentabilidade|Materiais Ecológicos|plant-based, bio-based, bio-derived
+0 1 ^bio-based$
+0 1 ^bio-deriv$
+0 1 ^biobased$
+0 1 ^plant-based$
+0 1 ^plantbased$
+
+Sustentabilidade|Impacto Ambiental e Poluição|pollution, non-pollutant, reduces emissions, environmental impact
+0 1 ^emission$
+0 1 ^environmental impact$
+0 1 ^pollutan$
+0 1 ^pollution$
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|recycle, recycled, recycling, recyclable, recyclability
+0 1 ^recycl$
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|reuse, reused, reusable, repeated use
+0 1 ^repeated use$
+0 1 ^reusable$
+0 1 ^reuse$
+0 1 ^used for many times$
+0 1 ^used repeatedly$
+
+Sustentabilidade|Impacto Ambiental e Poluição|sustainability, sustainable
+0 1 ^sustainab$
+
+Sustentabilidade|Ciclo de Vida e Gestão de Resíduos|waste, scrap, landfill
+0 1 ^landfill$
+0 1 ^residual$
+0 1 ^scrap$
+0 1 ^waste$
+
+Sustentabilidade|Design e Durabilidade|wear-resistant, wear-resisting, anti-wear
+0 1 ^anti-wear$
+0 1 ^wear resistan$
+0 1 ^wear-resistan$
+
